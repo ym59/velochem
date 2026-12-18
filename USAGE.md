@@ -2,7 +2,7 @@
 
 ## Terminal
 
-For CSV examples, save [example_input.csv](https://github.com/ym59/velochem/blob/v1.0.2/examples/example_input.csv) to your working directory. With no `--format`, single-SMILES output stays JSON and CSV output stays wide with its input columns preserved.
+For CSV examples, save [example_input.csv](https://github.com/ym59/velochem/blob/v1.0.3/examples/example_input.csv) to your working directory. With no `--format`, single-SMILES output stays JSON and CSV output stays wide with its input columns preserved.
 
 ```sh
 velochem --smiles "CCO"

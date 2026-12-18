@@ -1,6 +1,6 @@
 {
   "schema": "velochem-presentation-catalog/1",
-  "model": "VeloChem B100 seed-11 epoch-20 FP32 CPU",
+  "model": "VeloChem, seed 11, epoch 20, FP32 CPU",
   "class_cutoff": 0.5,
   "default_sort": "category",
   "category_order": [

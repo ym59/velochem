@@ -2149,7 +2149,7 @@
     ],
     "regression_native_unit_unresolved": []
   },
-  "model": "B100 selected epoch 20",
+  "model": "VeloChem, epoch 20",
   "output_count": 100,
   "regression_contract": "regression output is mapped from standardized training head to the admitted source-label scale using the saved TRAIN mean and scale; no additional transform is applied",
   "schema": "velochem-b100-endpoint-catalog/1"

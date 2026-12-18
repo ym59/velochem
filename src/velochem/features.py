@@ -1,4 +1,4 @@
-"""B100 molecule tokenization, matching the frozen project encoder."""
+"""VeloChem molecule tokenization for the trained encoder."""
 from __future__ import annotations
 
 from dataclasses import dataclass

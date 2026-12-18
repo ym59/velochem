@@ -88,7 +88,7 @@ def _write_tidy_csv(path: Path, source_rows, smiles_column: str, records):
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description="VeloChem B100 epoch-20 CPU predictor")
+    parser = argparse.ArgumentParser(description="VeloChem predicts 100 molecular properties from SMILES on a CPU.")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--smiles", help="predict one SMILES")
     group.add_argument("--input-csv", type=Path, help="CSV file containing a SMILES column")

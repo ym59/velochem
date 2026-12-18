@@ -1,11 +1,11 @@
-# VeloChem 1.0.2 licensing
+# VeloChem 1.0.3 licensing
 
 The following terms apply to the specified components of this release. The licenses cover different files.
 
 | Component | Terms |
 | --- | --- |
 | Original inference code, package documentation and example files | MIT. Retain the copyright and permission notice in LICENSE-CODE.txt. |
-| B100 FP32 ONNX weights and the original content and arrangement of the two endpoint catalogs | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See LICENSE-MODEL.txt for credit and the license link. |
+| VeloChem FP32 ONNX weights and the original content and arrangement of the two endpoint catalogs | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See LICENSE-MODEL.txt for credit and the license link. |
 
 Both licenses allow commercial use and adaptation. When sharing the model or catalogs, credit the creator, link to the license and describe any changes. The license notices accompany the source distribution and the installed wheel.
 

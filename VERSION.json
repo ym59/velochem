@@ -1,18 +1,18 @@
 {
   "distribution": "velochem",
-  "version": "1.0.2",
-  "selected_model": "B100 seed-11 epoch 20",
+  "version": "1.0.3",
+  "selected_model": "VeloChem, seed 11, epoch 20",
   "checkpoint_sha256": "806c7d220dac89040530e1bf99e4c05e0dedcd903636b05e164b959bcf2c6311",
   "trusted_input_cpu_archive_sha256": "102ea820eb9e79cba8ada339aec483cef028860f6242199e155c8850a979a168",
   "onnx_sha256": "ceeb2ee754181139aac545408fdaecfaeb7b1818833d3b28c9ab719109026f0f",
-  "catalog_sha256": "6a4949098764f7dae0dcaa6e317e77fd5cd5d939a1df3e06a624b576f54e546e",
+  "catalog_sha256": "af9a23e0a6535e6b5edca83081fa5e2028101255016993a3199c1cd75649acd3",
   "endpoint_order_sha256": "9ef03e69933d41d33b58b5871c2937e7b7014de46b1fcebdae225d6be1d15b85",
   "output_counts": {
     "classification": 68,
     "regression": 32
   },
   "public_redistribution": "See DISTRIBUTION_RIGHTS.md for component terms",
-  "presentation_catalog_sha256": "5a4eb69cc22695171af21625a2a38d064bb4dd9c0779fcf1525826b51dcd1646",
+  "presentation_catalog_sha256": "6a6316caf9779fb9c0ab9fb985d580c54c58a413728967b8c469a5919c4306a9",
   "presentation_catalog_schema": "velochem-presentation-catalog/1",
   "class_display_cutoff": 0.5,
   "code_license": "MIT",

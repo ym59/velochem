@@ -1,7 +1,7 @@
-# VeloChem B100 CPU model card
+# VeloChem CPU model card
 
-- **Release:** VeloChem 1.0.2, CPU inference package
-- **Model:** selected B100 seed-11, epoch-20 student
+- **Release:** VeloChem 1.0.3, CPU inference package
+- **Model:** 100-endpoint student trained with seed 11 and selected at epoch 20
 - **Representation:** FP32 ONNX; ONNX Runtime CPU provider
 - **Outputs:** 100 in frozen order (68 classification, 32 regression)
 - **Training checkpoint SHA-256:** `806c7d220dac89040530e1bf99e4c05e0dedcd903636b05e164b959bcf2c6311`
@@ -12,7 +12,7 @@ The endpoint digest uses the UTF-8 identifiers in model order, with a line feed 
 
 ## Intended use
 
-Research inference of the admitted molecular ADMET endpoints from SMILES. The package is not a clinical, regulatory, or experimental substitute. Predictions should be interpreted with the endpoint definitions and provenance in the catalog and manuscript supplement.
+Use VeloChem to screen molecules for ADMET and related properties from their SMILES strings. The package is not a clinical, regulatory, or experimental substitute. Predictions should be interpreted with the endpoint definitions and provenance in the catalog and manuscript supplement.
 
 ## Outputs and interpretation
 
@@ -26,6 +26,8 @@ The saved CPU PyTorch/ONNX comparison covered 25,600 values over the approved pu
 
 [SOURCES.md](SOURCES.md) maps the 100 outputs to their data sources. The underlying datasets and record-level results are excluded. The original software uses MIT. The model weights and original catalog material use CC BY 4.0. See [component terms](DISTRIBUTION_RIGHTS.md).
 
-## Changes in 1.0.2
+## Changes in 1.0.3
 
-This revision replaces provider prose with compact assay descriptions. The source-label quotation field for BCRP is null because the prior text described an assay and did not establish the coding direction. The presentation catalog now stores the recomputed endpoint-order SHA-256. Catalog file hashes have changed. The ONNX file, preprocessing, regression transformations, endpoint order, class labels and 0.50 display threshold are unchanged from 1.0.1.
+This release uses the name VeloChem throughout the documentation, command-line help and model labels. The ONNX model, preprocessing, output order, class labels, numerical transforms and 0.50 display threshold are unchanged from version 1.0.1.
+
+Both catalogs now use concise assay descriptions. The BCRP source text described the assay without defining class direction, so the quotation field is empty and the labels remain numeric. The presentation catalog includes the corrected endpoint-order checksum.
