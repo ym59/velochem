@@ -1,0 +1,21 @@
+VeloChem B100 | Model and endpoint catalogs
+
+Copyright (c) 2026 Yash Mathur
+
+To the extent that Yash Mathur holds applicable rights, the VeloChem B100
+FP32 ONNX model and the original content and arrangement of catalog.json
+and presentation_catalog.json in this release are licensed under Creative
+Commons Attribution 4.0 International (CC BY 4.0).
+
+License and disclaimer of warranties
+https://creativecommons.org/licenses/by/4.0/legalcode.en
+
+Attribution for unmodified copies
+VeloChem B100, Yash Mathur (2026), release 1.0.2
+https://github.com/ym59/velochem
+CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+When sharing an adaptation, credit the original work, retain applicable
+notices and identify your changes. The license does not imply endorsement.
+It confers no rights over third-party material or underlying datasets and
+does not restrict uses that do not require permission.

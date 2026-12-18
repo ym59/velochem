@@ -17,7 +17,7 @@
   "endpoint_count": 100,
   "classification_count": 68,
   "regression_count": 32,
-  "frozen_output_order_sha256": "9ef03e69fc0cd17273a38813db4d11f82b1c435f0b8d42bdfd27c421d15b85",
+  "frozen_output_order_sha256": "9ef03e69933d41d33b58b5871c2937e7b7014de46b1fcebdae225d6be1d15b85",
   "table_s1_sha256": "dc4f5356d87c0abcb9a6f34fb81dd7bfd0bb7c27e1124acf871d8e0e54212cc9",
   "categories": {
     "Absorption": 8,
@@ -548,8 +548,8 @@
       "task_type": "classification",
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
-      "source_label_rule_verbatim": "Author catalogue identifies Breast cancer resistance protein inhibitor as Metabolism / Classification; theory section=Breast cancer resistance protein inhibitor (BCRP); theory excerpt=Description: The breast cancer resistance protein (BCRP) is a member of the ATP-binding cassette (ABC) transporter superfamily, which plays an important role in exporting xenobiotics out of cells. Interpretation: The predictor will determine if a given compound is likely to be a BCRP inhibitor or not. Assay Type: Unknown.; Supplementary Table S1 row=non_docx_response_no_retry. No label values were inspected.",
-      "assay_definition": "Deep-PK author theory: Breast cancer resistance protein inhibitor (BCRP); Description: The breast cancer resistance protein (BCRP) is a member of the ATP-binding cassette (ABC) transporter superfamily, which plays an important role in exporting xenobiotics out of cells. Interpretation: The predictor will determine if a given compound is likely to be a BCRP inhibitor or not. Assay Type: Unknown.",
+      "source_label_rule_verbatim": null,
+      "assay_definition": "BCRP inhibition from the Daood S2 data. The legacy ID retains the deeppk prefix. The two output labels are numeric only.",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -572,7 +572,7 @@
       "unit_or_scale": "log₁₀(L/kg)",
       "native_unit_or_label_rule": "author scale log10(L/kg); preserve the released label; no transform",
       "source_label_rule_verbatim": "author scale log10(L/kg); preserve the released label; no transform",
-      "assay_definition": "Deep-PK author theory: Bioconcentration Factor; Description: In this endpoint, the molecules are assessed in terms of the ratio of their chemical concentration in biota considering the absorption through the respiratory surface in water at the steady state. The built model on this endpoint data will help in understanding secondary poisoning potential. Its unit is log10(L/kg). Assay Type: In vivo.",
+      "assay_definition": "Bioconcentration factor for a compound in an organism relative to water, expressed on a base-10 logarithmic scale.",
       "benchmark_metric": "MAE",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -592,7 +592,7 @@
       "unit_or_scale": "°C",
       "native_unit_or_label_rule": "author scale degrees Celsius; preserve the released label; no transform",
       "source_label_rule_verbatim": "author scale degrees Celsius; preserve the released label; no transform",
-      "assay_definition": "Deep-PK author theory: Boiling point; Description: The temperature (℃) at which a liquid becomes a gas by heating. Interpretation: The unit of boiling point of a molecule is ℃. Assay Type: In vitro.",
+      "assay_definition": "Temperature at which a substance boils, reported in degrees Celsius.",
       "benchmark_metric": "MAE",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -612,7 +612,7 @@
       "unit_or_scale": "log Papp (cm/s)",
       "native_unit_or_label_rule": "author log Papp scale (log cm/s); preserve the released label; no transform",
       "source_label_rule_verbatim": "author log Papp scale (log cm/s); preserve the released label; no transform",
-      "assay_definition": "Deep-PK author theory: Human colorectal adenocarcinoma cells (Caco-2); Description: The Caco-2 cell line is composed of human epithelial colorectal adenocarcinoma cells. The Caco-2 monolayer of cells is widely used as an in vitro model of the human intestinal mucosa to predict the absorption of orally administered drugs. Interpretation: The unit of Caco-2 permeability is the logarithm of the apparent permeability coefficient (log Papp; log cm/s). A compound is considered to have a high Caco-2 permeability if it has a Papp > 8 x 10-6 cm/s. For the predictive model, high Caco-2 permeability would translate into predicted values > 0.90. Assay Type: In vitro.",
+      "assay_definition": "Logarithm of apparent permeability across a Caco-2 cell layer, with permeability measured in cm/s.",
       "benchmark_metric": "MAE",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -632,7 +632,7 @@
       "unit_or_scale": "mL/min/kg",
       "native_unit_or_label_rule": "author total plasma/serum clearance, ml/min/kg body weight; no transform",
       "source_label_rule_verbatim": "author total plasma/serum clearance, ml/min/kg body weight; no transform",
-      "assay_definition": "Deep-PK author theory: Clearance; Description: Drug clearance (from plasma/serum) is measured by the proportionality constant (CLtot), and occurs primarily as a combination of hepatic clearance (metabolism in the liver and biliary clearance) and renal clearance (excretion via the kidneys). It is the major pharmacokinetic parameter that describes how long a drug will remain in the blood. It is related to the systemically available dose, and is important for determining dosing rates to achieve steady-state concentrations. Interpretation: The predicted total clearance (CLtot) of a given compound is given in ml/min/kg body weight. Assay Type: In vivo.",
+      "assay_definition": "Total clearance normalized to body mass, expressed in mL/min/kg.",
       "benchmark_metric": "MAE",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -657,7 +657,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Class 1: CYP inhibitor with IC50 <10 uM; Class 0: non-inhibitor",
-      "assay_definition": "Deep-PK author theory: Cytochrome P450 inhibitors; Description: Cytochrome P450’s are important class of detoxification enzymes in the body, mainly found in the liver. They are responsible for catabolising xenobiotics to facilitate their excretion via the urine. While most drugs are inactivated by the cytochrome P450’s, in some cases, P450’s are employed to activate ‘prodrugs’. Inhibitors of this enzyme, such as grapefruit juice, can affect drug metabolism and are therefore contraindicated for some drugs who’s pharmacokinetics are critically driven by P450 activity. It is therefore important to assess a compound’s ability to inhibit cytochrome P450’s. Models for major P450 isoforms (CYP1A2/CYP2C19/CYP2C9/CYP2D6/CYP3A4) were built based on co",
+      "assay_definition": "Inhibition of CYP1A2 at an IC50 below 10 µM.",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -680,7 +680,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Class 1: likely metabolized substrate; Class 0: not a substrate",
-      "assay_definition": "Deep-PK author theory: Cytochrome P450 substrates; Description: TCytochrome P450 substrates represent drugs who’s pharmacokinetics are largely driven by their metabolism by P450’s. The main isoforms responsible for drug metabolism are 2D6, 2C9 and 3A4. Interpretation: The predictor will assess whether a given molecule is likely to be metabolised by one of these P450’s (Class1) or not (Class 0). Assay Type: In vitro.",
+      "assay_definition": "Classification of the compound as a substrate of CYP1A2.",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -703,7 +703,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Class 1: CYP inhibitor with IC50 <10 uM; Class 0: non-inhibitor",
-      "assay_definition": "Deep-PK author theory: Cytochrome P450 inhibitors; Description: Cytochrome P450’s are important class of detoxification enzymes in the body, mainly found in the liver. They are responsible for catabolising xenobiotics to facilitate their excretion via the urine. While most drugs are inactivated by the cytochrome P450’s, in some cases, P450’s are employed to activate ‘prodrugs’. Inhibitors of this enzyme, such as grapefruit juice, can affect drug metabolism and are therefore contraindicated for some drugs who’s pharmacokinetics are critically driven by P450 activity. It is therefore important to assess a compound’s ability to inhibit cytochrome P450’s. Models for major P450 isoforms (CYP1A2/CYP2C19/CYP2C9/CYP2D6/CYP3A4) were built based on co",
+      "assay_definition": "Inhibition of CYP2C19 at an IC50 below 10 µM.",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -726,7 +726,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Class 1: likely metabolized substrate; Class 0: not a substrate",
-      "assay_definition": "Deep-PK author theory: Cytochrome P450 substrates; Description: TCytochrome P450 substrates represent drugs who’s pharmacokinetics are largely driven by their metabolism by P450’s. The main isoforms responsible for drug metabolism are 2D6, 2C9 and 3A4. Interpretation: The predictor will assess whether a given molecule is likely to be metabolised by one of these P450’s (Class1) or not (Class 0). Assay Type: In vitro.",
+      "assay_definition": "Classification of the compound as a substrate of CYP2C19.",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -749,7 +749,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Class 1: CYP inhibitor with IC50 <10 uM; Class 0: non-inhibitor",
-      "assay_definition": "Deep-PK author theory: Cytochrome P450 inhibitors; Description: Cytochrome P450’s are important class of detoxification enzymes in the body, mainly found in the liver. They are responsible for catabolising xenobiotics to facilitate their excretion via the urine. While most drugs are inactivated by the cytochrome P450’s, in some cases, P450’s are employed to activate ‘prodrugs’. Inhibitors of this enzyme, such as grapefruit juice, can affect drug metabolism and are therefore contraindicated for some drugs who’s pharmacokinetics are critically driven by P450 activity. It is therefore important to assess a compound’s ability to inhibit cytochrome P450’s. Models for major P450 isoforms (CYP1A2/CYP2C19/CYP2C9/CYP2D6/CYP3A4) were built based on co",
+      "assay_definition": "Inhibition of CYP2C9 at an IC50 below 10 µM.",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -772,7 +772,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Class 1: CYP inhibitor with IC50 <10 uM; Class 0: non-inhibitor",
-      "assay_definition": "Deep-PK author theory: Cytochrome P450 inhibitors; Description: Cytochrome P450’s are important class of detoxification enzymes in the body, mainly found in the liver. They are responsible for catabolising xenobiotics to facilitate their excretion via the urine. While most drugs are inactivated by the cytochrome P450’s, in some cases, P450’s are employed to activate ‘prodrugs’. Inhibitors of this enzyme, such as grapefruit juice, can affect drug metabolism and are therefore contraindicated for some drugs who’s pharmacokinetics are critically driven by P450 activity. It is therefore important to assess a compound’s ability to inhibit cytochrome P450’s. Models for major P450 isoforms (CYP1A2/CYP2C19/CYP2C9/CYP2D6/CYP3A4) were built based on co",
+      "assay_definition": "Inhibition of CYP2D6 at an IC50 below 10 µM.",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -795,7 +795,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Class 1: CYP inhibitor with IC50 <10 uM; Class 0: non-inhibitor",
-      "assay_definition": "Deep-PK author theory: Cytochrome P450 inhibitors; Description: Cytochrome P450’s are important class of detoxification enzymes in the body, mainly found in the liver. They are responsible for catabolising xenobiotics to facilitate their excretion via the urine. While most drugs are inactivated by the cytochrome P450’s, in some cases, P450’s are employed to activate ‘prodrugs’. Inhibitors of this enzyme, such as grapefruit juice, can affect drug metabolism and are therefore contraindicated for some drugs who’s pharmacokinetics are critically driven by P450 activity. It is therefore important to assess a compound’s ability to inhibit cytochrome P450’s. Models for major P450 isoforms (CYP1A2/CYP2C19/CYP2C9/CYP2D6/CYP3A4) were built based on co",
+      "assay_definition": "Inhibition of CYP3A4 at an IC50 below 10 µM.",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -818,7 +818,7 @@
       "unit_or_scale": "log(mg/kg/day)",
       "native_unit_or_label_rule": "author log MRTD scale, log(mg/kg/day); 0.477 is a described threshold, not recoding",
       "source_label_rule_verbatim": "author log MRTD scale, log(mg/kg/day); 0.477 is a described threshold, not recoding",
-      "assay_definition": "Deep-PK author theory: Maximum Tolerated Dose; Description: This endpoint is associated with the definition of the Maximum Recommended Tolerated Dose (MRTD) of chemical compounds in humans. Data comprehends human clinical trials, where the value of the logarithm of MRTD [log(mg/kg/day)] is employed to define the toxicity. Interpretation: In these terms, a MRTD of less than or equal to 0.477 [log(mg/kg/day)] is considered to be low (or non-toxic), whereas a value greater than 0.477 [log(mg/kg/day)] is considered to be high (or toxic). Assay Type: In vivo.",
+      "assay_definition": "Logarithm of the maximum recommended daily dose per kilogram of body mass, using mg/kg/day.",
       "benchmark_metric": "MAE",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -838,7 +838,7 @@
       "unit_or_scale": "−log₁₀[(mg/L)/(1000 × MW)]",
       "native_unit_or_label_rule": "author scale -log10[(mg/L)/(1000*MW)]; preserve the released label",
       "source_label_rule_verbatim": "author scale -log10[(mg/L)/(1000*MW)]; preserve the released label",
-      "assay_definition": "Deep-PK author theory: Daphnia Magna; Description: In this endpoint, compounds are tested by applying them to water and verifying if that results in the death of 50% of Daphnia Magna after 48 hours, i.e., the lethal concentration at 50% in mg/L. The used unit characterising LC 50% is −log10[(mg/L)/(1000*MW)]. Assay Type: In vivo.",
+      "assay_definition": "Median lethal concentration in Daphnia magna on the recorded negative base-10 logarithmic scale.",
       "benchmark_metric": "MAE",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -858,7 +858,7 @@
       "unit_or_scale": "Recorded scale",
       "native_unit_or_label_rule": "author Papp scale nm/s; catalogue task type is Regression; class thresholds are descriptive only",
       "source_label_rule_verbatim": "author Papp scale nm/s; catalogue task type is Regression; class thresholds are descriptive only",
-      "assay_definition": "Deep-PK author theory: Madin-Darby Canine Kidney cells (MDCK); Description: MDCK cell based model was developed to measure the human intestine membrane permeability of chemicals. Interpretation: The unit of observed and predicted MDCK permeability coefficient (Papp) is nm/s. The permeability is classified into three classes: Low permeability < 4 nm/s, medium 4-70 nm/s, high > 70 nm/s. (adapted from Yazadanian et al (1998)) Assay Type: In vitro.",
+      "assay_definition": "Apparent permeability across MDCK cells. Use the stored target scale because a conversion to native units is unverified.",
       "benchmark_metric": "MAE",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -879,7 +879,7 @@
       "unit_or_scale": "°C",
       "native_unit_or_label_rule": "author scale degrees Celsius; preserve the released label; no transform",
       "source_label_rule_verbatim": "author scale degrees Celsius; preserve the released label; no transform",
-      "assay_definition": "Deep-PK author theory: Melting point (MP); Description: The temperature (℃) at which a solid becomes a liquid by heating. Interpretation: The unit of melting point of a molecule is ℃. Assay Type: In vitro.",
+      "assay_definition": "Temperature at which a substance melts, reported in degrees Celsius.",
       "benchmark_metric": "MAE",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -899,7 +899,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Class 1: likely OCT2 inhibitor; Class 0: not an inhibitor",
-      "assay_definition": "Deep-PK author theory: Renal organic cation transporter-2 (OCT2); Description: Renal organic cation transporter 2 (OCT2) is a key transporter located on the basolateral membrane of the renal proximal tubule. The transporter plays an important role in the active secretion of cationic drugs into urine. Interpretation: The predictor will determine if a given compound is likely to be an OCT2 inhibitor (Class1) or not (Class0). Assay Type: In vivo.",
+      "assay_definition": "Classification of inhibition of organic cation transporter 2.",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -922,7 +922,7 @@
       "unit_or_scale": "pKa",
       "native_unit_or_label_rule": "author -log Ka / pKa acid scale; preserve the released label; no transform",
       "source_label_rule_verbatim": "author -log Ka / pKa acid scale; preserve the released label; no transform",
-      "assay_definition": "Deep-PK author theory: pKa acid; Description: The negative logarithm of the acid dissociation constant (Ka) represents the ratio of conjugate acid to conjugate base of a molecule that can control its pharmacokinetic properties. Interpretation: -log Ka Assay Type: In vitro.",
+      "assay_definition": "Acid dissociation constant expressed as the negative base-10 logarithm of Ka.",
       "benchmark_metric": "MAE",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -942,7 +942,7 @@
       "unit_or_scale": "log Kp (cm/h)",
       "native_unit_or_label_rule": "author logKp scale, cm/h; preserve the released label; no transform",
       "source_label_rule_verbatim": "author logKp scale, cm/h; preserve the released label; no transform",
-      "assay_definition": "Deep-PK author theory: Human skin permeability; Description: Skin permeability is a significant consideration for the efficacy and systemic (blood) exposure of many consumer products applied topically to the skin, and is of interest for the development of transdermal drug delivery. Interpretation: It predicts if a given compound is likely to be skin permeable, expressed as the skin permeability constant logKp (cm/h). A compound is considered to have a relatively low skin permeability if it has a logKp > -2.5. Assay Type: In vitro.",
+      "assay_definition": "Logarithm of the skin permeability coefficient Kp, with Kp expressed in cm/h.",
       "benchmark_metric": "MAE",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -962,7 +962,7 @@
       "unit_or_scale": "log(L/kg)",
       "native_unit_or_label_rule": "author log VDss scale, log L/kg; preserve the released label; no transform",
       "source_label_rule_verbatim": "author log VDss scale, log L/kg; preserve the released label; no transform",
-      "assay_definition": "Deep-PK author theory: Steady State Volume of Distribution (VDSS); Description: The steady state volume of distribution (VDss) is the theoretical volume that the total dose of a drug would need to be uniformly distributed to give the same concentration as in blood plasma. The higher the VD is, the more of a drug is distributed in tissue rather than plasma. It can be affected by renal failure and dehydration. The predicted logarithm of VDss of a given compound is given as the log L/kg. Interpretation: VDss is considered low if below 0.71 L/kg (log VDss < -0.15) and high if above 2.81 L/kg (log VDss > 0.45). Assay Type: In vivo.",
+      "assay_definition": "Logarithm of the steady-state volume of distribution per kilogram, with volume per mass expressed in L/kg.",
       "benchmark_metric": "MAE",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -1155,7 +1155,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "NICE curated Active/Inactive; Flag-Omit, QC-Omit, missing, and unexpected masked",
-      "assay_definition": "Data from the assay component TOX21_DT40_LUC was analyzed into 1 assay endpoint. This assay endpoint, TOX21_DT40_LUC, was analyzed in the positive analysis fitting direction relative to DMSO as the negative control and baseline of activity. Using a type of viability reporter, loss-of-signal activity can be used to understand changes in the viability. Furthermore, this assay endpoint can be referred to as a primary readout, because the performed assay has only produced 1 assay endpoint.",
+      "assay_definition": "DT40 luciferase response. The curated screening record uses the activity call for TOX21_DT40_LUC.",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -1178,7 +1178,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "NICE curated Active/Inactive; Flag-Omit, QC-Omit, missing, and unexpected masked",
-      "assay_definition": "Data from the assay component TOX21_AChE_ms_Antagonist was analyzed into 1 assay endpoint. This assay endpoint, TOX21_AChE_ms_Antagonist, was analyzed in the positive analysis fitting direction relative to DMSO as the negative control and baseline of activity. Using a type of inducible reporter, loss-of-signal activity can be used to understand changes in enzymatic activity. To generalize the intended target to other relatable targets, this assay endpoint is annotated to the esterase intended target family, where the subfamily is acetylcholinesterase.",
+      "assay_definition": "Acetylcholinesterase inhibition. The curated screening record uses the activity call for TOX21_AChE_ms_Antagonist.",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -1766,7 +1766,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Preserved supplied binary activity indicator: 1=active, 0=inactive; no thresholds recomputed; missing/unexpected masked.",
-      "assay_definition": "Data from the assay component NVS_NR_bER was analyzed into 1 assay endpoint. This assay endpoint, NVS_NR_bER, was analyzed in the positive analysis fitting direction relative to DMSO as the negative control and baseline of activity. \nUsing a type of binding reporter, loss-of-signal activity can be used to understand changes in the binding as they relate to the gene ESR1. \nFurthermore, this assay endpoint can be referred to as a primary readout, because the performed assay has only produced 1 assay endpoint. \nTo generalize the intended target to other relatable targets, this assay endpoint is annotated to the nuclear receptor intended target family, where the subfamily is steroidal.; target=Changes to scintillation counting signals produced from the receptor-ligand binding of the key ligand [[3H]-estradiol] are indicative of a change in receptor function and kinetics for the cattle estrogen receptor 1 [GeneSymbol:ESR1 | GeneID:407238 | Uniprot_SwissProt_Accession:P49884].; species=bovine; function=binding; readout=percent_activity",
+      "assay_definition": "Bovine estrogen receptor binding. The curated ToxCast assay NVS_NR_bER reports a binary activity flag (bovine).",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -1789,7 +1789,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Preserved supplied binary activity indicator: 1=active, 0=inactive; no thresholds recomputed; missing/unexpected masked.",
-      "assay_definition": "Data from the assay component NVS_NR_hER was analyzed into 1 assay endpoint. This assay endpoint, NVS_NR_hER, was analyzed in the positive analysis fitting direction relative to DMSO as the negative control and baseline of activity. \nUsing a type of binding reporter, loss-of-signal activity can be used to understand changes in the binding as they relate to the gene ESR1. \nFurthermore, this assay endpoint can be referred to as a primary readout, because the performed assay has only produced 1 assay endpoint. \nTo generalize the intended target to other relatable targets, this assay endpoint is annotated to the nuclear receptor intended target family, where the subfamily is steroidal.; target=Changes to scintillation counting signals produced from the receptor-ligand binding of the key ligand [[3H]-estradiol] are indicative of a change in receptor function and kinetics for the human estrogen receptor 1 [GeneSymbol:ESR1 | GeneID:2099 | Uniprot_SwissProt_Accession:P03372].; species=human; function=binding; readout=percent_activity",
+      "assay_definition": "Human estrogen receptor binding. The curated ToxCast assay NVS_NR_hER reports a binary activity flag (human).",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -1812,7 +1812,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Preserved supplied binary activity indicator: 1=active, 0=inactive; no thresholds recomputed; missing/unexpected masked.",
-      "assay_definition": "Data from the assay component NVS_NR_hPPARg was analyzed into 1 assay endpoint. This assay endpoint, NVS_NR_hPPARg, was analyzed in the positive analysis fitting direction relative to DMSO as the negative control and baseline of activity. \nUsing a type of binding reporter, loss-of-signal activity can be used to understand changes in the binding as they relate to the gene PPARG. \nFurthermore, this assay endpoint can be referred to as a primary readout, because the performed assay has only produced 1 assay endpoint. \nTo generalize the intended target to other relatable targets, this assay endpoint is annotated to the nuclear receptor intended target family, where the subfamily is non-steroidal.; target=Changes to fluorescence polarization signals produced from the receptor-ligand binding of the key ligand [Fluorescent Ligand] are indicative of a change in receptor function and kinetics for the human peroxisome proliferator-activated receptor gamma [GeneSymbol:PPARG | GeneID:5468 | Uniprot_SwissProt_Accession:P37231].; species=human; function=binding; readout=percent_activity",
+      "assay_definition": "Human PPARγ binding. The curated ToxCast assay NVS_NR_hPPARg reports a binary activity flag (human).",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -1835,7 +1835,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Preserved supplied binary activity indicator: 1=active, 0=inactive; no thresholds recomputed; missing/unexpected masked.",
-      "assay_definition": "Data from the assay component NVS_NR_mERa was analyzed into 1 assay endpoint. This assay endpoint, NVS_NR_mERa, was analyzed in the positive analysis fitting direction relative to DMSO as the negative control and baseline of activity. \nUsing a type of binding reporter, loss-of-signal activity can be used to understand changes in the binding as they relate to the gene Esr1. \nFurthermore, this assay endpoint can be referred to as a primary readout, because the performed assay has only produced 1 assay endpoint. \nTo generalize the intended target to other relatable targets, this assay endpoint is annotated to the nuclear receptor intended target family, where the subfamily is steroidal.; target=Changes to scintillation counting signals produced from the receptor-ligand binding of the key ligand [[3H]-estradiol] are indicative of a change in receptor function and kinetics for the house mouse estrogen receptor 1 (alpha) [GeneSymbol:Esr1 | GeneID:13982 | Uniprot_SwissProt_Accession:P19785].; species=mouse; function=binding; readout=percent_activity",
+      "assay_definition": "Mouse ERα binding. The curated ToxCast assay NVS_NR_mERa reports a binary activity flag (mouse).",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -1858,7 +1858,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Preserved supplied binary activity indicator: 1=active, 0=inactive; no thresholds recomputed; missing/unexpected masked.",
-      "assay_definition": "Data from the assay component OT_AR_ARSRC1_0960 was analyzed into 1 assay endpoint. \nThis assay endpoint, OT_AR_ARSRC1_0960, was analyzed in the positive analysis fitting direction relative to DMSO as the negative control and baseline of activity. \nUsing a type of binding reporter, measures of receptor for gain-of-signal activity can be used to understand the binding at the pathway-level as they relate to the gene AR. \nFurthermore, this assay endpoint can be referred to as a primary readout, because the performed assay has only produced 1 assay endpoint. \nTo generalize the intended target to other relatable targets, this assay endpoint is annotated to the nuclear receptor intended target family, where the subfamily is steroidal.; target=Changes to fluorescence intensity signals produced from the protein fragment complementation are indicative of a change in the receptor function and kinetics for the human androgen receptor and SRC proto-oncogene, non-receptor tyrosine kinase [GeneSymbol:AR & SRC | GeneID:367 & 6714 | Uniprot_SwissProt_Accession:P10275 & P12931].; species=human; function=binding; readout=percent_activity",
+      "assay_definition": "Androgen receptor–SRC-1 interaction. The curated ToxCast assay OT_AR_ARSRC1_0960 reports a binary activity flag (human).",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -1881,7 +1881,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Preserved supplied binary activity indicator: 1=active, 0=inactive; no thresholds recomputed; missing/unexpected masked.",
-      "assay_definition": "Data from the assay component OT_ER_ERaERa_0480 was analyzed into 1 assay endpoint. \nThis assay endpoint, OT_ER_ERaERa_0480, was analyzed in the positive analysis fitting direction relative to DMSO as the negative control and baseline of activity. \nUsing a type of binding reporter, measures of receptor for gain-of-signal activity can be used to understand the binding at the pathway-level as they relate to the gene ESR1. \nFurthermore, this assay endpoint can be referred to as a primary readout, because the performed assay has only produced 1 assay endpoint. \nTo generalize the intended target to other relatable targets, this assay endpoint is annotated to the nuclear receptor intended target family, where the subfamily is steroidal.; target=Changes to fluorescence intensity signals produced from the protein fragment complementation are indicative of a change in the receptor function and kinetics for the human estrogen receptor 1 [GeneSymbol:ESR1 | GeneID:2099 | Uniprot_SwissProt_Accession:P03372].; species=human; function=binding; readout=percent_activity",
+      "assay_definition": "ERα homodimer interaction. The curated ToxCast assay OT_ER_ERaERa_0480 reports a binary activity flag (human).",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -1904,7 +1904,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Preserved supplied binary activity indicator: 1=active, 0=inactive; no thresholds recomputed; missing/unexpected masked.",
-      "assay_definition": "Data from the assay component OT_ER_ERaERb_0480 was analyzed into 1 assay endpoint. \nThis assay endpoint, OT_ER_ERaERb_0480, was analyzed in the positive analysis fitting direction relative to DMSO as the negative control and baseline of activity. \nUsing a type of binding reporter, measures of receptor for gain-of-signal activity can be used to understand the binding at the pathway-level as they relate to the gene ESR1 and ESR2. \nFurthermore, this assay endpoint can be referred to as a primary readout, because the performed assay has only produced 1 assay endpoint. \nTo generalize the intended target to other relatable targets, this assay endpoint is annotated to the nuclear receptor intended target family, where the subfamily is steroidal.; target=Changes to fluorescence intensity signals produced from the protein fragment complementation are indicative of a change in the receptor function and kinetics for the human estrogen receptor 1 and estrogen receptor 2 (ER beta) [GeneSymbol:ESR1 & ESR2 | GeneID:2099 & 2100 | Uniprot_SwissProt_Accession:P03372 & Q92731].; species=human; function=binding; readout=percent_activity",
+      "assay_definition": "ERα–ERβ interaction. The curated ToxCast assay OT_ER_ERaERb_0480 reports a binary activity flag (human).",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -1927,7 +1927,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Preserved supplied binary activity indicator: 1=active, 0=inactive; no thresholds recomputed; missing/unexpected masked.",
-      "assay_definition": "Data from the assay component OT_ER_ERbERb_0480 was analyzed into 1 assay endpoint. \nThis assay endpoint, OT_ER_ERbERb_0480, was analyzed in the positive analysis fitting direction relative to DMSO as the negative control and baseline of activity. \nUsing a type of binding reporter, measures of receptor for gain-of-signal activity can be used to understand the binding at the pathway-level as they relate to the gene ESR2. \nFurthermore, this assay endpoint can be referred to as a primary readout, because the performed assay has only produced 1 assay endpoint. \nTo generalize the intended target to other relatable targets, this assay endpoint is annotated to the nuclear receptor intended target family, where the subfamily is steroidal.; target=Changes to fluorescence intensity signals produced from the protein fragment complementation are indicative of a change in the receptor function and kinetics for the human estrogen receptor 2 (ER beta) [GeneSymbol:ESR2 | GeneID:2100 | Uniprot_SwissProt_Accession:Q92731].; species=human; function=binding; readout=percent_activity",
+      "assay_definition": "ERβ homodimer interaction. The curated ToxCast assay OT_ER_ERbERb_0480 reports a binary activity flag (human).",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -1950,7 +1950,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Preserved supplied binary activity indicator: 1=active, 0=inactive; no thresholds recomputed; missing/unexpected masked.",
-      "assay_definition": "Data from the assay component OT_FXR_FXRSRC1_0480 was analyzed into 1 assay endpoint. \nThis assay endpoint, OT_FXR_FXRSRC1_0480, was analyzed in the positive analysis fitting direction relative to DMSO as the negative control and baseline of activity. \nUsing a type of binding reporter, measures of receptor for gain-of-signal activity can be used to understand the binding at the pathway-level as they relate to the gene NR1H4. \nFurthermore, this assay endpoint can be referred to as a primary readout, because the performed assay has only produced 1 assay endpoint. \nTo generalize the intended target to other relatable targets, this assay endpoint is annotated to the nuclear receptor intended target family, where the subfamily is non-steroidal.; target=Changes to fluorescence intensity signals produced from the protein fragment complementation are indicative of a change in the receptor function and kinetics for the human SRC proto-oncogene, non-receptor tyrosine kinase and nuclear receptor subfamily 1, group H, member 4 [GeneSymbol:SRC & NR1H4 | GeneID:6714 & 9971 | Uniprot_SwissProt_Accession:P12931 & Q96RI1].; species=human; function=binding; readout=percent_activity",
+      "assay_definition": "FXR–SRC-1 interaction. The curated ToxCast assay OT_FXR_FXRSRC1_0480 reports a binary activity flag (human).",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -1973,7 +1973,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Preserved supplied binary activity indicator: 1=active, 0=inactive; no thresholds recomputed; missing/unexpected masked.",
-      "assay_definition": "Data from the assay component OT_NURR1_NURR1RXRa_0480 was analyzed into 1 assay endpoint. \nThis assay endpoint, OT_NURR1_NURR1RXRa_0480, was analyzed in the positive analysis fitting direction relative to DMSO as the negative control and baseline of activity. \nUsing a type of binding reporter, measures of receptor for gain-of-signal activity can be used to understand the binding at the pathway-level as they relate to the gene RXRA. \nFurthermore, this assay endpoint can be referred to as a primary readout, because the performed assay has only produced 1 assay endpoint. \nTo generalize the intended target to other relatable targets, this assay endpoint is annotated to the nuclear receptor intended target family, where the subfamily is non-steroidal.; target=Changes to fluorescence intensity signals produced from the protein fragment complementation are indicative of a change in the receptor function and kinetics for the human nuclear receptor subfamily 4, group A, member 2 and retinoid X receptor, alpha [GeneSymbol:NR4A2 & RXRA | GeneID:4929 & 6256 | Uniprot_SwissProt_Accession:P43354 & P19793].; species=human; function=binding; readout=percent_activity",
+      "assay_definition": "NURR1–RXRα interaction. The curated ToxCast assay OT_NURR1_NURR1RXRa_0480 reports a binary activity flag (human).",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -1996,7 +1996,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Preserved supplied binary activity indicator: 1=active, 0=inactive; no thresholds recomputed; missing/unexpected masked.",
-      "assay_definition": "Data from the assay component TOX21_AR_BLA_Antagonist_ratio was analyzed into 1 assay endpoint. This assay endpoint, TOX21_AR_BLA_Antagonist_ratio, was analyzed in the positive analysis fitting direction relative to DMSO as the negative control and baseline of activity. Using a type of inducible reporter, loss-of-signal activity can be used to understand changes in the reporter gene as they relate to the gene AR. Furthermore, this assay endpoint can be referred to as a primary readout, because this assay has produced multiple assay endpoints and this ratio serves a reporter gene function to understand target activity. To generalize the intended target to other relatable targets, this assay endpoint is annotated to the nuclear receptor intended target family, where the subfamily is steroidal.; target=TOX21_AR_BLA_Antagonist_ratio was designed to target nuclear receptor activity at the protein (receptor) level, specifically mapping to AR gene(s) using a positive control of Cyproterone acetate; species=human; function=ratio; readout=percent_activity",
+      "assay_definition": "Androgen receptor antagonist response. The curated ToxCast assay TOX21_AR_BLA_Antagonist_ratio reports a binary activity flag (human).",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -2019,7 +2019,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Preserved supplied binary activity indicator: 1=active, 0=inactive; no thresholds recomputed; missing/unexpected masked.",
-      "assay_definition": "Data from the assay component TOX21_ERa_BLA_Antagonist_ratio was analyzed into 1 assay endpoint. This assay endpoint, TOX21_ERa_BLA_Antagonist_ratio, was analyzed in the positive analysis fitting direction relative to DMSO as the negative control and baseline of activity. Using a type of inducible reporter, loss-of-signal activity can be used to understand changes in the reporter gene as they relate to the gene ESR1. Furthermore, this assay endpoint can be referred to as a primary readout, because this assay has produced multiple assay endpoints and this ratio serves a reporter gene function to understand target activity. To generalize the intended target to other relatable targets, this assay endpoint is annotated to the nuclear receptor intended target family, where the subfamily is steroidal.; target=TOX21_ERa_BLA_Antagonist_ratio was designed to target nuclear receptor activity at the protein (receptor) level, specifically mapping to ESR1 gene(s) using a positive control of 4-hydroxytamoxifen; species=human; function=ratio; readout=percent_activity",
+      "assay_definition": "ERα antagonist response. The curated ToxCast assay TOX21_ERa_BLA_Antagonist_ratio reports a binary activity flag (human).",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -2042,7 +2042,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Preserved supplied binary activity indicator: 1=active, 0=inactive; no thresholds recomputed; missing/unexpected masked.",
-      "assay_definition": "Data from the assay component TOX21_GR_BLA_Agonist_ratio was analyzed into 1 assay endpoint. This assay endpoint, TOX21_GR_BLA_Agonist_ratio, was analyzed in the positive analysis fitting direction relative to DMSO as the negative control and baseline of activity. Using a type of inducible reporter, gain-of-signal activity can be used to understand changes in the reporter gene as they relate to the gene NR3C1. Furthermore, this assay endpoint can be referred to as a primary readout, because this assay has produced multiple assay endpoints where this ratio serves a reporter gene function to understand target activity. To generalize the intended target to other relatable targets, this assay endpoint is annotated to the nuclear receptor intended target family, where the subfamily is steroidal.; target=TOX21_GR_BLA_Agonist_ratio was designed to target nuclear receptor (non-steroidal) activity at the protein (receptor) level, specifically mapping to NR3C1 gene(s) using a positive control of Dexamethasone; species=human; function=ratio; readout=percent_activity",
+      "assay_definition": "Glucocorticoid receptor agonist response. The curated ToxCast assay TOX21_GR_BLA_Agonist_ratio reports a binary activity flag (human).",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -2065,7 +2065,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Preserved supplied binary activity indicator: 1=active, 0=inactive; no thresholds recomputed; missing/unexpected masked.",
-      "assay_definition": "Data from the assay component TOX21_GR_BLA_Antagonist_ratio was analyzed into 1 assay endpoint. This assay endpoint, TOX21_GR_BLA_Antagonist_ratio, was analyzed in the positive analysis fitting direction relative to DMSO as the negative control and baseline of activity. Using a type of inducible reporter, loss-of-signal activity can be used to understand changes in the reporter gene as they relate to the gene NR3C1. Furthermore, this assay endpoint can be referred to as a primary readout, because this assay has produced multiple assay endpoints and this ratio serves a reporter gene function to understand gene activity. To generalize the intended target to other relatable targets, this assay endpoint is annotated to the nuclear receptor intended target family, where the subfamily is steroidal.; target=TOX21_GR_BLA_Antagonist_ratio was designed to target nuclear receptor activity at the protein (receptor) level, specifically mapping to NR3C1 gene(s) using a positive control of Mifepristone; species=human; function=antagonist; readout=percent_activity",
+      "assay_definition": "Glucocorticoid receptor antagonist response. The curated ToxCast assay TOX21_GR_BLA_Antagonist_ratio reports a binary activity flag (human).",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -2088,7 +2088,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Preserved supplied binary activity indicator: 1=active, 0=inactive; no thresholds recomputed; missing/unexpected masked.",
-      "assay_definition": "TOX21_GR_BLA_Antagonist_viability used a type of viability reporter where loss-of-signal activity can be used to understand changes in the cell viability. Furthermore, this assay endpoint can be referred to as a secondary readout, because this assay has produced multiple assay endpoints where this one serves a viability function. To generalize the intended target to other relatable targets, this assay endpoint is annotated to the cell cycle intended target family, where the subfamily is cytotoxicity.; target=Changes to bioluminescence signals produced from an enzymatic reaction catalyzed by luciferase between the key substrate [CellTiter-Glo] and the target cofactor [ATP] are correlated to the viability of the system.; species=human; function=viability; readout=percent_activity",
+      "assay_definition": "Cell viability in the GR antagonist assay. The curated ToxCast assay TOX21_GR_BLA_Antagonist_viability reports a binary activity flag (human).",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -2111,7 +2111,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Preserved supplied binary activity indicator: 1=active, 0=inactive; no thresholds recomputed; missing/unexpected masked.",
-      "assay_definition": "TOX21_MMP_viability used a type of viability reporter where loss-of-signal activity can be used to understand changes in the cell viability. Furthermore, this assay endpoint can be referred to as a secondary readout, because this assay has produced multiple assay endpoints where this one serves a viability function. To generalize the intended target to other relatable targets, this assay endpoint is annotated to the cell cycle intended target family, where the subfamily is cytotoxicity.; target=Changes to bioluminescence signals produced from an enzymatic reaction catalyzed by luciferase between the key substrate [CellTiter-Glo] and the target cofactor [ATP] are correlated to the viability of the system.; species=human; function=viability; readout=percent_activity",
+      "assay_definition": "Cell viability in the mitochondrial membrane potential assay. The curated ToxCast assay TOX21_MMP_viability reports a binary activity flag (human).",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -2134,7 +2134,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Preserved supplied binary activity indicator: 1=active, 0=inactive; no thresholds recomputed; missing/unexpected masked.",
-      "assay_definition": "Data from the assay component TOX21_NFkB_BLA_Agonist_ratio was analyzed into 1 assay endpoint. This assay endpoint, TOX21_NFkB_BLA_Agonist_ratio, was analyzed in the positive analysis fitting direction relative to DMSO as the negative control and baseline of activity. Using a type of inducible reporter, gain-of-signal activity can be used to understand changes in the reporter gene as they relate to the gene NFKB1. Furthermore, this assay endpoint can be referred to as a primary readout, because this assay has produced multiple assay endpoints and this ratio serves a reporter gene function to understand target activity. To generalize the intended target to other relatable targets, this assay endpoint is annotated to the DNA binding intended target family, where the subfamily is NF-kappa B.; target=TOX21_NFkB_BLA_Agonist_ratio was designed to target transcription factor activity, specifically mapping to NFKB1 gene(s) using a positive control of TNFa; species=human; function=ratio; readout=percent_activity",
+      "assay_definition": "NF-κB agonist response. The curated ToxCast assay TOX21_NFkB_BLA_agonist_ratio reports a binary activity flag (human).",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -2157,7 +2157,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Preserved supplied binary activity indicator: 1=active, 0=inactive; no thresholds recomputed; missing/unexpected masked.",
-      "assay_definition": "TOX21_NFkB_BLA_Agonist_viability used a type of viability reporter where loss-of-signal activity can be used to understand changes in the cell viability. Furthermore, this assay endpoint can be referred to as a secondary readout, because this assay has produced multiple assay endpoints where this one serves a viability function. To generalize the intended target to other relatable targets, this assay endpoint is annotated to the cell cycle intended target family, where the subfamily is cytotoxicity.; target=Changes to bioluminescence signals produced from an enzymatic reaction catalyzed by luciferase between the key substrate [CellTiter-Glo] and the target cofactor [ATP] are correlated to the viability of the system.; species=human; function=viability; readout=percent_activity",
+      "assay_definition": "Cell viability in the NF-κB agonist assay. The curated ToxCast assay TOX21_NFkB_BLA_agonist_viability reports a binary activity flag (human).",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -2180,7 +2180,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Preserved supplied binary activity indicator: 1=active, 0=inactive; no thresholds recomputed; missing/unexpected masked.",
-      "assay_definition": "Data from the assay component TOX21_TR_LUC_GH3_Antagonist was analyzed into 1 assay endpoint. This assay endpoint, TOX21_TR_LUC_GH3_Antagonist, was analyzed in the positive analysis fitting direction relative to DMSO as the negative control and baseline of activity. Using a type of inducible reporter, loss-of-signal activity can be used to understand changes in the reporter gene as they relate to the gene THRA and THRB. Furthermore, this assay endpoint can be referred to as a primary readout, because the performed assay has only produced 1 assay endpoint. To generalize the intended target to other relatable targets, this assay endpoint is annotated to the nuclear receptor intended target family, where the subfamily is non-steroidal.; target=Changes to bioluminescence signals produced from an enzymatic reaction involving the key substrate [One-Glo] are indicative of changes in transcriptional gene expression due to antagonist activity regulated by the human thyroid hormone receptor, alpha and thyroid hormone receptor, beta [GeneSymbol:THRA & THRB | GeneID:7067 & 7068 | Uniprot_SwissProt_Accession:P10827 & P10828]. Thyroid receptor (TR), a nuclear hormone receptor, plays an important role in development, proliferation, differentiation, metabolism, brain function, and cardiovascular system. TR-interacting compounds have been shown to disrupt thyroid homeostasis.; species=rat; function=antagonist; readout=percent_activity",
+      "assay_definition": "Thyroid receptor antagonist response (GH3). The curated ToxCast assay TOX21_TR_LUC_GH3_Antagonist reports a binary activity flag (rat).",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -2203,7 +2203,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Preserved supplied binary activity indicator: 1=active, 0=inactive; no thresholds recomputed; missing/unexpected masked.",
-      "assay_definition": "TOX21_VDR_BLA_Agonist_viability used a type of viability reporter where loss-of-signal activity can be used to understand changes in the cell viability. Furthermore, this assay endpoint can be referred to as a secondary readout, because this assay has produced multiple assay endpoints where this one serves a viability function. To generalize the intended target to other relatable targets, this assay endpoint is annotated to the cell cycle intended target family, where the subfamily is cytotoxicity.; target=Changes to bioluminescence signals produced from an enzymatic reaction catalyzed by luciferase between the key substrate [CellTiter-Glo] and the target cofactor [ATP] are correlated to the viability of the system.; species=human; function=viability; readout=percent_activity",
+      "assay_definition": "Cell viability in the VDR agonist assay. The curated ToxCast assay TOX21_VDR_BLA_Agonist_viability reports a binary activity flag (human).",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -2226,7 +2226,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Preserved supplied binary activity indicator: 1=active, 0=inactive; no thresholds recomputed; missing/unexpected masked.",
-      "assay_definition": "TOX21_p53_BLA_p2_viability used a type of viability reporter where loss-of-signal activity can be used to understand changes in the cell viability. Furthermore, this assay endpoint can be referred to as a secondary readout, because this assay has produced multiple assay endpoints where this one serves a viability function. To generalize the intended target to other relatable targets, this assay endpoint is annotated to the cell cycle intended target family, where the subfamily is cytotoxicity.; target=Changes to bioluminescence signals produced from an enzymatic reaction catalyzed by luciferase between the key substrate [CellTiter-Glo] and the target cofactor [ATP] are correlated to the viability of the system.; species=human; function=viability; readout=percent_activity",
+      "assay_definition": "Cell viability in the p53 assay. The curated ToxCast assay TOX21_p53_BLA_p2_viability reports a binary activity flag (human).",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {
@@ -2295,7 +2295,7 @@
       "unit_or_scale": "binary call",
       "native_unit_or_label_rule": "probability for numeric source class 1; class 0 probability is 1 minus this value",
       "source_label_rule_verbatim": "Class 1: high oral bioavailability at the named 50%F target; Class 0: low",
-      "assay_definition": "Deep-PK author theory: Human oral bioavailability (20 and 50%F); Description: Human oral bioavailability determines the proportion (%) of an orally administered drug that enters the systemic circulation. It can also be reported as a fraction (Fabs) of the delivered dose that is absorbed intact into the systemic circulation after bypassing first-pass metabolism in the liver. Interpretation: The probability of 20%F, for example, indicates that the chance of a drug bioavailability can be greater than 20% within the range of Class 0 and Class 1 for low and high, respectively. Assay Type: In vitro.",
+      "assay_definition": "Oral bioavailability category for the 50% target.",
       "benchmark_metric": "AUPRC",
       "source_metadata_file": "clean/full_endpoint_roster/roster.csv",
       "output_transform": {

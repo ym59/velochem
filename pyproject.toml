@@ -4,9 +4,11 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "velochem"
-version = "1.0.0"
+version = "1.0.2"
 description = "CPU inference for the VeloChem 100-endpoint molecular model"
 readme = "README.md"
+license = "MIT AND CC-BY-4.0"
+license-files = ["LICENSE-CODE.txt", "LICENSE-MODEL.txt", "DISTRIBUTION_RIGHTS.md", "SOURCES.md"]
 requires-python = ">=3.11,<3.13"
 dependencies = [
   "numpy==1.26.4",
@@ -17,6 +19,12 @@ dependencies = [
   "onnxruntime==1.27.0",
   "rdkit==2026.3.6",
 ]
+
+[project.urls]
+Repository = "https://github.com/ym59/velochem"
+"Model card" = "https://github.com/ym59/velochem/blob/v1.0.2/MODEL_CARD.md"
+"License details" = "https://github.com/ym59/velochem/blob/v1.0.2/DISTRIBUTION_RIGHTS.md"
+"Browser demo" = "https://huggingface.co/spaces/ym59/velochem"
 
 [project.scripts]
 velochem = "velochem.cli:main"

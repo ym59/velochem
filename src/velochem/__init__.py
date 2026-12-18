@@ -3,7 +3,7 @@
 from .engine import B100Inference, DEFAULT_CATALOG, DEFAULT_MODEL
 from .presentation import filter_sort_rows, format_endpoint_result, load_presentation_catalog
 
-__version__ = "1.0.0"
+__version__ = "1.0.2"
 
 
 class Predictor:
